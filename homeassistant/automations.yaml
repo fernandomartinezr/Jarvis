@@ -1,0 +1,218 @@
+- id: '1797592329509'
+  alias: Jarvis - Comandos de voz
+  description: Frases para abrir programas y controlar el PC
+  triggers:
+  - trigger: conversation
+    command: (abre|abrir|pon) steam
+    id: steam
+  - trigger: conversation
+    command: (abre|abrir|pon) discord
+    id: discord
+  - trigger: conversation
+    command: (abre|abrir|pon) spotify
+    id: spotify
+  - trigger: conversation
+    command: (abre|abrir|pon) minecraft
+    id: minecraft
+  - trigger: conversation
+    command: (abre|abrir) [el] (navegador|brave)
+    id: navegador
+  - trigger: conversation
+    command: (apaga|apagar) [el] (pc|ordenador) [en media hora]
+    id: apagar
+  - trigger: conversation
+    command:
+    - cancela [el] apagado
+    - no apagues [el] (pc|ordenador)
+    id: cancelar
+  - trigger: conversation
+    command: (bloquea|bloquear) [el] (pc|ordenador)
+    id: bloquear
+  - trigger: conversation
+    command: (apaga|apagar) [la] (pantalla|el monitor)
+    id: monitor
+  - trigger: conversation
+    command: (activa|pon|modo) [el] [modo] (gaming|juego|gamer)
+    id: gaming
+  - trigger: conversation
+    command:
+    - (pausa|para|reanuda|continua|continúa) [la] (musica|música|cancion|canción)
+    - (pausa|play|plei|pley|plai)
+    - dale [al|a la|a el] (play|plei|pley|plai)
+    - '{loquesea} (play|plei|pley|plai)'
+    - pon [la] (musica|música)
+    - (reproduce|reanuda)
+    id: pausa
+  - trigger: conversation
+    command: (siguiente|pasa) [la] [cancion|canción]
+    id: siguiente
+  - trigger: conversation
+    command:
+    - (anterior|vuelve atras|vuelve atrás)
+    - (cancion|canción) anterior
+    id: anterior
+  - trigger: conversation
+    command:
+    - (sube|suba|súbeme|subeme|súbame|subir) [el] volumen [{extra}]
+    - (mas|más) volumen
+    id: subir
+  - trigger: conversation
+    command:
+    - (baja|baje|bájame|bajame|bájeme|bajar) [el] volumen [{extra}]
+    - menos volumen
+    id: bajar
+  - trigger: conversation
+    command: (silencia|silenciar|mutea|quita el sonido)
+    id: silenciar
+  - trigger: conversation
+    command:
+    - (suscribete|suscríbete)
+    - gracias por ver [el] (video|vídeo)
+    - (subtitulos|subtítulos) [realizados] por la comunidad de amara org
+    id: alucinacion
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: steam
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_abrir_steam
+      - set_conversation_response: Abriendo Steam
+    - conditions:
+      - condition: trigger
+        id: discord
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_abrir_discord
+      - set_conversation_response: Abriendo Discord
+    - conditions:
+      - condition: trigger
+        id: spotify
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_abrir_spotify
+      - set_conversation_response: Abriendo Spotify
+    - conditions:
+      - condition: trigger
+        id: minecraft
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_abrir_minecraft
+      - set_conversation_response: Abriendo Minecraft
+    - conditions:
+      - condition: trigger
+        id: navegador
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_abrir_browser
+      - set_conversation_response: Abriendo el navegador
+    - conditions:
+      - condition: trigger
+        id: apagar
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_apagar_en_30
+      - set_conversation_response: El PC se apagará en 30 minutos. Di cancela el apagado
+          si cambias de idea.
+    - conditions:
+      - condition: trigger
+        id: cancelar
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_cancell_shutdown
+      - set_conversation_response: Apagado cancelado
+    - conditions:
+      - condition: trigger
+        id: bloquear
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_cerrar_con_llave
+      - set_conversation_response: Bloqueando el PC
+    - conditions:
+      - condition: trigger
+        id: monitor
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_monitorenreposo
+      - set_conversation_response: Apagando la pantalla
+    - conditions:
+      - condition: trigger
+        id: gaming
+      sequence:
+      - action: button.press
+        target:
+          entity_id:
+          - button.desktop_7i4nmi4_abrir_steam
+          - button.desktop_7i4nmi4_abrir_discord
+          - button.desktop_7i4nmi4_abrir_spotify
+      - set_conversation_response: Modo gaming activado. Que empiece la partida.
+    - conditions:
+      - condition: trigger
+        id: pausa
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_mediaplaypausa
+      - set_conversation_response: ''
+    - conditions:
+      - condition: trigger
+        id: siguiente
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_siguiente_cancion
+      - set_conversation_response: ''
+    - conditions:
+      - condition: trigger
+        id: anterior
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_mediosanterior
+      - set_conversation_response: ''
+    - conditions:
+      - condition: trigger
+        id: subir
+      sequence:
+      - repeat:
+          count: 5
+          sequence:
+          - action: button.press
+            target:
+              entity_id: button.desktop_7i4nmi4_subir_volumen
+      - set_conversation_response: ''
+    - conditions:
+      - condition: trigger
+        id: bajar
+      sequence:
+      - repeat:
+          count: 5
+          sequence:
+          - action: button.press
+            target:
+              entity_id: button.desktop_7i4nmi4_bajar_volumen
+      - set_conversation_response: ''
+    - conditions:
+      - condition: trigger
+        id: silenciar
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_silenciar
+      - set_conversation_response: ''
+    - conditions:
+      - condition: trigger
+        id: alucinacion
+      sequence:
+      - set_conversation_response: Perdona, no te he oído bien. ¿Puedes repetirlo?
+  mode: parallel

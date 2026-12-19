@@ -1,0 +1,50 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    volumes:
+      - ./homeassistant:/config
+    environment:
+      - TZ=Europe/Madrid
+    ports:
+      - "8123:8123"
+    restart: unless-stopped
+
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_auth:/mosquitto/auth
+      - mosquitto_data:/mosquitto/data
+    ports:
+      - "127.0.0.1:1883:1883"
+    restart: unless-stopped
+
+  whisper:
+    container_name: whisper
+    image: rhasspy/wyoming-whisper
+    command:
+      - --model
+      - small-int8
+      - --language
+      - es
+      - --initial-prompt
+      - "Jarvis, abre Steam, abre Discord, abre Spotify, abre Minecraft, abre el navegador, Brave, bloquea el PC, apaga la pantalla, cancela el apagado."
+    volumes:
+      - whisper_data:/data
+    restart: unless-stopped
+
+  piper:
+    container_name: piper
+    image: rhasspy/wyoming-piper
+    command: --voice es_ES-davefx-medium
+    volumes:
+      - piper_data:/data
+    restart: unless-stopped
+
+volumes:
+  mosquitto_auth:
+  mosquitto_data:
+  whisper_data:
+  piper_data:

@@ -1,0 +1,22 @@
+# Home Assistant: datos privados y generados (¡nunca subir!)
+homeassistant/.storage/
+homeassistant/secrets.yaml
+homeassistant/*.db
+homeassistant/*.db-shm
+homeassistant/*.db-wal
+homeassistant/*.log*
+homeassistant/tts/
+homeassistant/deps/
+homeassistant/backups/
+homeassistant/.cloud/
+homeassistant/.ha_run.lock
+homeassistant/.cache/
+
+# Mosquitto: datos y passwords
+mosquitto/data/
+mosquitto/log/
+mosquitto/config/passwd
+
+# Copias de seguridad y kits de emergencia de Home Assistant
+*emergency_kit*
+*.tar
