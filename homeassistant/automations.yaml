@@ -18,6 +18,12 @@
     command: (abre|abrir) [el] (navegador|brave)
     id: navegador
   - trigger: conversation
+    command: (cierra|cerrar|quita) steam
+    id: cerrar_steam
+  - trigger: conversation
+    command: (cierra|cerrar|quita) discord
+    id: cerrar_discord
+  - trigger: conversation
     command: (apaga|apagar) [el] (pc|ordenador) [en media hora]
     id: apagar
   - trigger: conversation
@@ -34,6 +40,17 @@
   - trigger: conversation
     command: (activa|pon|modo) [el] [modo] (gaming|juego|gamer)
     id: gaming
+  - trigger: conversation
+    command:
+    - (activa|pon) [el] modo (estudio|estudiar)
+    - modo (estudio|estudiar)
+    - '[vamos] a estudiar'
+    id: estudio
+  - trigger: conversation
+    command:
+    - buenas noches
+    - me voy a (dormir|la cama)
+    id: buenas_noches
   - trigger: conversation
     command:
     - (pausa|para|reanuda|continua|continúa) [la] (musica|música|cancion|canción)
@@ -53,12 +70,15 @@
     id: anterior
   - trigger: conversation
     command:
-    - (sube|suba|súbeme|subeme|súbame|subir) [el] volumen [{extra}]
+    - (sube|suba|súbeme|subeme|súbame|súbele|subele|subir|subire|subiré|shove|chove)
+      [el] volumen [{extra}]
     - (mas|más) volumen
+    - (subire|subiré|shove)
     id: subir
   - trigger: conversation
     command:
-    - (baja|baje|bájame|bajame|bájeme|bajar) [el] volumen [{extra}]
+    - (baja|baje|bájame|bajame|bájeme|bájale|bajale|bajar|bajare|bajaré) [el] volumen
+      [{extra}]
     - menos volumen
     id: bajar
   - trigger: conversation
@@ -114,6 +134,22 @@
       - set_conversation_response: Abriendo el navegador
     - conditions:
       - condition: trigger
+        id: cerrar_steam
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_cerrar_steam
+      - set_conversation_response: Cerrando Steam
+    - conditions:
+      - condition: trigger
+        id: cerrar_discord
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_cerrar_discord
+      - set_conversation_response: Cerrando Discord
+    - conditions:
+      - condition: trigger
         id: apagar
       sequence:
       - action: button.press
@@ -156,6 +192,33 @@
           - button.desktop_7i4nmi4_abrir_discord
           - button.desktop_7i4nmi4_abrir_spotify
       - set_conversation_response: Modo gaming activado. Que empiece la partida.
+    - conditions:
+      - condition: trigger
+        id: estudio
+      sequence:
+      - action: button.press
+        target:
+          entity_id:
+          - button.desktop_7i4nmi4_cerrar_steam
+          - button.desktop_7i4nmi4_cerrar_discord
+          - button.desktop_7i4nmi4_abrir_vscode
+      - set_conversation_response: Modo estudio activado. A darle caña.
+    - conditions:
+      - condition: trigger
+        id: buenas_noches
+      sequence:
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_apagar_en_5
+      - set_conversation_response: Buenas noches. El PC se apagará en 5 minutos. Di
+          cancela el apagado si cambias de idea.
+      - delay: 00:00:08
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_monitorenreposo
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_cerrar_con_llave
     - conditions:
       - condition: trigger
         id: pausa
