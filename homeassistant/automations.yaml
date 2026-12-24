@@ -279,3 +279,43 @@
       sequence:
       - set_conversation_response: Perdona, no te he oído bien. ¿Puedes repetirlo?
   mode: parallel
+- id: '1798111564121'
+  alias: Jarvis - Modo Iron Man
+  description: Dos palmadas o "modo Iron Man" ponen la música de Iron Man
+  triggers:
+  - trigger: webhook
+    webhook_id: dos_palmadas
+    allowed_methods:
+    - POST
+    local_only: true
+    id: palmadas
+  - trigger: conversation
+    command:
+    - modo iron man
+    - (pon|ponme) [la] (musica|música) de iron man
+    id: voz
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: palmadas
+      sequence:
+      - action: assist_satellite.announce
+        target:
+          entity_id: assist_satellite.jarvis_pc_e328d0_satelite_assist
+        data:
+          message: Bienvenido de vuelta, señor.
+          preannounce: false
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_iron_man
+    - conditions:
+      - condition: trigger
+        id: voz
+      sequence:
+      - set_conversation_response: Bienvenido de vuelta, señor.
+      - delay: 00:00:03
+      - action: button.press
+        target:
+          entity_id: button.desktop_7i4nmi4_iron_man
+  mode: single
